@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота №14 — Більчич Віра (8-Б)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+        .topbar {
+            background: #1f2937;
+            color: #fff;
+            padding: 16px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .topbar h1 {
+            margin: 0;
+            font-size: 18px;
+        }
+        .author-badge {
+            font-size: 14px;
+            background: #374151;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 16px 24px 0;
+        }
+        .tab-btn {
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #1e293b;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .tab-btn.active {
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }
+        .stage-wrap {
+            padding: 16px 24px 28px;
+        }
+        .stage-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .stage-header {
+            padding: 12px 18px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .preview-area {
+            min-height: 460px;
+            position: relative;
+        }
+        .task-panel {
+            display: none;
+            width: 100%;
+            min-height: 460px;
+        }
+        .task-panel.active {
+            display: flex;
+        }
+
+        /* Завдання 1 */
+        .t1-body {
+            width: 100%;
+            min-height: 460px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+        }
+        .t1-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50%;
+            height: 160px;
+            background-color: lightblue;
+        }
+        .box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background-color: coral;
+            margin: 10px;
+            font-size: 28px;
+            color: white;
+        }
+
+        /* Завдання 2 */
+        .t2-body {
+            width: 100%;
+            min-height: 460px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+        }
+        .t2-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 80%;
+            background-color: lightgreen;
+            padding: 20px;
+        }
+
+        /* Завдання 3 */
+        .t3-body {
+            width: 100%;
+            min-height: 460px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+        }
+        .t3-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 200px;
+            background-color: lightyellow;
+            padding: 20px;
+        }
+
+        /* Завдання 4 */
+        .t4-body {
+            width: 100%;
+            min-height: 460px;
+            display: block;
+            background: #fff;
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #333333;
+            color: white;
+            padding: 20px;
+        }
+        .nav-links-item {
+            text-decoration: none;
+            color: white;
+            padding: 10px 15px;
+        }
+        .nav-links-item:hover {
+            background-color: #575757;
+            border-radius: 5px;
+        }
+
+        /* Завдання 5 */
+        .t5-body {
+            width: 100%;
+            min-height: 460px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+            padding: 24px;
+        }
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: white;
+            padding: 30px 20px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-top: 20px;
+            object-fit: cover;
+            background-color: #4a90e2;
+        }
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .profile-name {
+            margin: 0;
+            font-size: 28px;
+            color: #333333;
+        }
+        .profile-description {
+            font-size: 14px;
+            color: #777777;
+            margin: 10px 0;
+        }
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        .social-link {
+            color: #007bff;
+            text-decoration: none;
+            padding: 0 10px;
+        }
+        .social-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Автор: учениця 8-Б класу, Більчич Віра -->
+    <header class="topbar">
+        <h1>Практична робота №14. Модуль гнучких блоків</h1>
+        <div class="author-badge">учениця 8-Б класу, Більчич Віра</div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTask(1, this)">Завдання 1</button>
+        <button class="tab-btn" onclick="showTask(2, this)">Завдання 2</button>
+        <button class="tab-btn" onclick="showTask(3, this)">Завдання 3</button>
+        <button class="tab-btn" onclick="showTask(4, this)">Завдання 4</button>
+        <button class="tab-btn" onclick="showTask(5, this)">Завдання 5 (Профіль)</button>
+    </div>
+
+    <div class="stage-wrap">
+        <div class="stage-card">
+            <div class="stage-header" id="stage-title">Завдання 1. Вирівнювання елементів по центру</div>
+            <div class="preview-area">
+                <div id="task-1" class="task-panel active">
+                    <div class="t1-body">
+                        <div class="t1-container">
+                            <div class="box">1</div>
+                            <div class="box">2</div>
+                            <div class="box">3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="task-2" class="task-panel">
+                    <div class="t2-body">
+                        <div class="t2-container">
+                            <div class="box">1</div>
+                            <div class="box">2</div>
+                            <div class="box">3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="task-3" class="task-panel">
+                    <div class="t3-body">
+                        <div class="t3-container">
+                            <div class="box">1</div>
+                            <div class="box">2</div>
+                            <div class="box">3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="task-4" class="task-panel">
+                    <div class="t4-body">
+                        <nav class="nav">
+                            <div class="logo">Логотип</div>
+                            <div class="nav-links">
+                                <a href="#task-4" class="nav-links-item">Головна</a>
+                                <a href="#task-4" class="nav-links-item">Про нас</a>
+                                <a href="#task-4" class="nav-links-item">Послуги</a>
+                                <a href="#task-4" class="nav-links-item">Контакти</a>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+
+                <div id="task-5" class="task-panel">
+                    <div class="t5-body">
+                        <div class="profile-card">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%234a90e2'/><circle cx='100' cy='78' r='36' fill='%23ffffff'/><path d='M35 178c0-35 29-58 65-58s65 23 65 58' fill='%23ffffff'/></svg>" alt="Фото профілю" class="profile-image">
+                            <div class="profile-info">
+                                <h2 class="profile-name">Більчич Віра</h2>
+                                <p class="profile-description">учениця 8-Б класу, Більчич Віра</p>
+                                <div class="social-links">
+                                    <a href="#task-5" class="social-link">Facebook</a>
+                                    <a href="#task-5" class="social-link">Twitter</a>
+                                    <a href="#task-5" class="social-link">Instagram</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const titles = {
+            1: "Завдання 1. Вирівнювання елементів по центру",
+            2: "Завдання 2. Розміщення елементів з простором між ними",
+            3: "Завдання 3. Розміщення елементів у стовпчик",
+            4: "Завдання 4. Створення навігаційної панелі",
+            5: "Завдання 5. Створення картки профілю"
+        };
+        function showTask(num, btn) {
+            document.querySelectorAll(".task-panel").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.getElementById("task-" + num).classList.add("active");
+            btn.classList.add("active");
+            document.getElementById("stage-title").textContent = titles[num];
+        }
+    </script>
+</body>
+</html>
